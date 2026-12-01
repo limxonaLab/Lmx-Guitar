@@ -3,7 +3,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const origin = 'https://limxona.vercel.app';
 const root = path.join(__dirname, '..');
-const pages = ['index', 'metronome', 'tuner', 'chords', 'practice'];
+const pages = ['index', 'metronome', 'tuner', 'chords', 'practice', 'notes'];
 
 const files = {};
 for (const name of pages) {
@@ -21,6 +21,7 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
 
 function translations(source, kind) {
   if (!source) return { tr: {}, en: {} };
+  if(kind==='notes') return JSON.parse(source.match(/const NOTES_SEO=(.+);/)[1]);
   const patterns = {
     index: /var I18N = (\{[\s\S]*?\});\s*function detect\(/,
     metronome: /const MET_I18N=(\{[\s\S]*?\});\s*let MET_LANG=/,
@@ -106,7 +107,7 @@ function render(kind, lang) {
   }
 
   if (kind === 'index') {
-    html = html.replace(/href="\/(metronome|tuner|chords|practice)\/?"/g, (_, page) => `href="/${lang}/${page}"`);
+    html = html.replace(/href="\/(metronome|tuner|chords|practice|notes)\/?"/g, (_, page) => `href="/${lang}/${page}"`);
   }
   html = html.replace(/(<[^>]*data-(?:i18n|i)="([^"]+)"[^>]*>)([^<]*)(<\/[^>]+>)/g,
     (all, opening, key, oldText, closing) => dict[key] == null ? all : opening + escapeHtml(dict[key]) + closing);

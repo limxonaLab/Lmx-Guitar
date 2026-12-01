@@ -1,30 +1,49 @@
 {
-  "trailingSlash": false,
   "functions": {
-    "api/page.js": { "includeFiles": "*.html" }
+    "api/page.js": {
+      "includeFiles": "*.html"
+    }
   },
   "redirects": [
-    { "source": "/", "destination": "/tr", "permanent": true },
-    { "source": "/index.html", "destination": "/tr", "permanent": true },
-    { "source": "/metronome", "destination": "/tr/metronome", "permanent": true },
-    { "source": "/tuner", "destination": "/tr/tuner", "permanent": true },
-	{ "source": "/chords", "destination": "/tr/chords", "permanent": true },
-	{ "source": "/practice", "destination": "/tr/practice", "permanent": true },
-    { "source": "/metronome.html", "destination": "/tr/metronome", "permanent": true },
-    { "source": "/tuner.html", "destination": "/tr/tuner", "permanent": true },
-	{ "source": "/chords.html", "destination": "/tr/chords", "permanent": true },
-	{ "source": "/practice.html", "destination": "/tr/practice", "permanent": true }
+    {
+      "source": "/",
+      "destination": "/tr",
+      "permanent": false
+    },
+    {
+      "source": "/metronome",
+      "destination": "/tr/metronome",
+      "permanent": false
+    },
+    {
+      "source": "/tuner",
+      "destination": "/tr/tuner",
+      "permanent": false
+    },
+    {
+      "source": "/chords",
+      "destination": "/tr/chords",
+      "permanent": false
+    },
+    {
+      "source": "/practice",
+      "destination": "/tr/practice",
+      "permanent": false
+    },
+    {
+      "source": "/notes",
+      "destination": "/tr/notes",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/tr", "destination": "/api/page?lang=tr&page=index" },
-    { "source": "/en", "destination": "/api/page?lang=en&page=index" },
-    { "source": "/tr/metronome", "destination": "/api/page?lang=tr&page=metronome" },
-    { "source": "/en/metronome", "destination": "/api/page?lang=en&page=metronome" },
-    { "source": "/tr/tuner", "destination": "/api/page?lang=tr&page=tuner" },
-    { "source": "/en/tuner", "destination": "/api/page?lang=en&page=tuner" },
-	{ "source": "/tr/chords", "destination": "/api/page?lang=tr&page=chords" },
-    { "source": "/en/chords", "destination": "/api/page?lang=en&page=chords" },
-	{ "source": "/tr/practice", "destination": "/api/page?lang=tr&page=practice" },
-    { "source": "/en/practice", "destination": "/api/page?lang=en&page=practice" }
+    {
+      "source": "/:lang(tr|en)",
+      "destination": "/api/page?lang=:lang&page=index"
+    },
+    {
+      "source": "/:lang(tr|en)/:page(metronome|tuner|chords|practice|notes)",
+      "destination": "/api/page?lang=:lang&page=:page"
+    }
   ]
 }
